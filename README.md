@@ -3,7 +3,7 @@
 A searchable catalog of FRC 2022 RAPID REACT robots with public design material, plus
 the top-30 robots by Local EPA.
 
-- Live site: https://dmeglan.github.io/frc2022-rapid-react/
+- Live site: https://dmeglan.github.io/frc2022-rapidreact-dashboard/
 - `index.html`: the dashboard (desktop table and phone cards, light and dark themes).
 - `deep-dive.html` / `deep-dive.pdf`: the deep dive with subsystem profiles.
 
