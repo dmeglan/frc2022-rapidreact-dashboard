@@ -105,7 +105,7 @@ summary.mhead::-webkit-details-marker{display:none}
 <select id=arch aria-label="Archetype filter"><option value="">Archetype: all</option><option value="turret">Turret shooter</option><option value="fixed">Fixed shooter (no turret)</option><option value="hood">Adjustable hood</option><option value="catapult">Catapult / puncher</option><option value="traversal">Traversal climb</option><option value="telescop">Telescoping climber</option><option value="rotating">Rotating-arm climber</option><option value="swerve">Swerve drive</option><option value="tank">Tank drive</option></select>
 <select id=cad aria-label="CAD filter"><option value="">CAD: all</option><option value=Yes>CAD released</option><option value=Partial>Binder or code only</option><option value=No>None public</option></select>
 <select id=conf aria-label="Confidence filter"><option value="">Confidence: all</option><option value=High>High</option><option value=Medium>Medium</option><option value=Low>Low</option></select>
-<div class=chip id=pick role=button tabindex=0>&#9733; Study picks</div>
+<div class=chip id=pick role=button tabindex=0>&#9733; Study picks (33)</div>
 <div class=count id=count></div></div>
 <div class=legend>Link types:
 <span class="lk t-cad">CAD</span><span class="lk t-binder">Tech binder</span><span class="lk t-code">Code</span><span class="lk t-thread">CD thread</span><span class="lk t-dds">DDS</span><span class="lk t-video">Video</span><span class="lk t-stats">Stats</span></div>
@@ -164,7 +164,7 @@ function render(){
     if(q){const b=(d.team+' '+d.name+' '+d.arch+' '+d.vis+' '+d.study+' '+(d.tags||[]).join(' ')+' '+(d.deep?d.deep.shooter+' '+d.deep.intake+' '+d.deep.indexer+' '+d.deep.drivetrain+' '+d.deep.robot:'')+' '+d.region).toLowerCase();if(!b.includes(q))return false;}
     return true;});
   rows.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK=='rank'){x=x||1e9;y=y||1e9;}if(typeof x=='string'||typeof y=='string'){x=(x||'').toString().toLowerCase();y=(y||'').toString().toLowerCase();return x<y?-dir:x>y?dir:0;}return ((x||0)-(y||0))*dir;});
-  document.getElementById('count').textContent=rows.length+' robots';
+  document.getElementById('count').textContent='Showing '+rows.length+' of '+DATA.length+' robots';
   const tb=document.getElementById('tb');tb.innerHTML='';
   rows.forEach(d=>{
     const w=Math.max(4,Math.round((d.epa||0)/MAX*100));
